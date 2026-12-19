@@ -1,13 +1,13 @@
 const STREAK_RANKS = [
-  { name: "Iron",     minWeeks: 1,   maxWeeks: 3,        color: "#6b7280", img: "img/iron.png" },
-  { name: "Bronze",   minWeeks: 4,   maxWeeks: 7,        color: "#cd7f32", img: "img/bronze.png" },
-  { name: "Gold",     minWeeks: 8,   maxWeeks: 15,       color: "#f5b014", img: "img/gold.png" },
-  { name: "Platinum", minWeeks: 16,  maxWeeks: 25,       color: "#60a5fa", img: "img/platinum.png" },
-  { name: "Emerald",  minWeeks: 26,  maxWeeks: 39,       color: "#10b981", img: "img/emerald.png" },
-  { name: "Ruby",     minWeeks: 40,  maxWeeks: 51,       color: "#ef4444", img: "img/ruby.png" },
-  { name: "Amethyst", minWeeks: 52,  maxWeeks: 77,       color: "#a855f7", img: "img/amethyst.png" },
-  { name: "Diamond",  minWeeks: 78,  maxWeeks: 103,      color: "#22d3ee", img: "img/diamond.png" },
-  { name: "Obsidian", minWeeks: 104, maxWeeks: Infinity, color: "#8b5cf6", img: "img/obsidian.png" }
+  { name: "Iron",     minWeeks: 1,   maxWeeks: 3,        color: "#6b7280", img: "IMG/iron.png" },
+  { name: "Bronze",   minWeeks: 4,   maxWeeks: 7,        color: "#cd7f32", img: "IMG/bronze.png" },
+  { name: "Gold",     minWeeks: 8,   maxWeeks: 15,       color: "#f5b014", img: "IMG/gold.png" },
+  { name: "Platinum", minWeeks: 16,  maxWeeks: 25,       color: "#60a5fa", img: "IMG/platinum.png" },
+  { name: "Emerald",  minWeeks: 26,  maxWeeks: 39,       color: "#10b981", img: "IMG/emerald.png" },
+  { name: "Ruby",     minWeeks: 40,  maxWeeks: 51,       color: "#ef4444", img: "IMG/ruby.png" },
+  { name: "Amethyst", minWeeks: 52,  maxWeeks: 77,       color: "#a855f7", img: "IMG/amethyst.png" },
+  { name: "Diamond",  minWeeks: 78,  maxWeeks: 103,      color: "#22d3ee", img: "IMG/diamond.png" },
+  { name: "Obsidian", minWeeks: 104, maxWeeks: Infinity, color: "#8b5cf6", img: "IMG/obsidian.png" }
 ];
 
 function getRankInfo(weeks) {

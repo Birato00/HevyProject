@@ -1,6 +1,6 @@
 const HEVY_OAUTH = {
   clientId: "fd4dd5af983d95600128f81b2c43d00e",
-  redirectUri: "http://localhost:5500/index.html",
+  redirectUri: `${window.location.origin}${window.location.pathname}`,
   authorizeUrl: "https://hevy.com/oauth/authorize",
   tokenUrl: "https://hevy.com/api/token",
   tokenProxyUrl: "https://hevy-ranks-auth.samuele-samuele08.workers.dev",
