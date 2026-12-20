@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const connectBtn = document.getElementById("connectBtn");
   const errorBox = document.getElementById("errorBox");
   const demoSection = demoSlider.parentElement;
+  const nameEl = document.getElementById("username") || document.querySelector("h2");
 
   // ---------- Messaggi all'utente ----------
 
@@ -36,6 +37,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function showDemo() {
     demoSection.style.display = "";
+  }
+
+  // Cambia il titolo mantenendo il badge piccolo accanto
+  function setHeading(text) {
+    if (!nameEl) return;
+    nameEl.textContent = `${text} `;
+    nameEl.appendChild(miniRankImg);
+  }
+
+  // Stato iniziale: nessun dato, nessun rank finto
+  function showNeutralState() {
+    setHeading("Your rank");
+    rankImg.style.display = "none";
+    miniRankImg.style.display = "none";
+    rankTitle.textContent = "Not connected";
+    rankTitle.style.color = "";
+    streakCount.textContent = "Connect your Hevy account to see your weekly streak rank.";
+    currentLabel.textContent = "";
+    nextLabel.textContent = "";
+    rankProgressBar.style.width = "0%";
+    rankProgressBar.setAttribute("aria-valuenow", "0");
   }
 
   function updateUI(rawWeeks) {
@@ -106,12 +128,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ---------- Callback chiamata da auth.js a dati pronti ----------
 
   window.onHevyDataLoaded = ({ user, streak }) => {
-    const nameEl = document.getElementById("username") || document.querySelector("h2");
-    if (nameEl && user?.name) {
-      // Mantiene il badge accanto al nome senza cancellare <img id="miniRankImg">
-      nameEl.textContent = `${user.name} `;
-      nameEl.appendChild(miniRankImg);
-    }
+    if (user?.name) setHeading(user.name);
 
     hideDemo();
     updateUI(streak);
@@ -121,6 +138,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ---------- Eventi ----------
 
   demoSlider.addEventListener("input", (e) => {
+    setHeading("Rank preview (demo)");
     updateUI(parseInt(e.target.value, 10));
   });
 
@@ -147,7 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Niente demo mentre arrivano i dati veri
     showLoadingState();
   } else {
-    updateUI(parseInt(demoSlider.value, 10));
+    showNeutralState();
 
     if (isInAppBrowser()) {
       showMessage("For the smoothest sign-in, open this page in Safari or Chrome.", "warning");
@@ -164,7 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
       showError(err.message);
       // Se il login o il caricamento falliscono, torna allo stato iniziale
       showDemo();
-      updateUI(parseInt(demoSlider.value, 10));
+      showNeutralState();
     }
   })();
 });

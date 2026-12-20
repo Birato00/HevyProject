@@ -44,20 +44,20 @@
 
         <!-- Profile Rank Card -->
         <div class="hevy-card p-4 text-center shadow">
-          <img id="rankImg" src="IMG/gold.png" alt="Rank badge" width="140" height="140" class="rank-badge-lg mb-3" />
+          <img id="rankImg" src="IMG/gold.png" alt="Rank badge" width="140" height="140" class="rank-badge-lg mb-3" style="display: none;" />
 
           <h2 id="username" class="h4 fw-bold mb-1">
-            @demo_lifter
-            <img id="miniRankImg" src="IMG/gold.png" alt="" width="24" height="24" class="rank-badge-sm ms-1" />
+            Your rank
+            <img id="miniRankImg" src="IMG/gold.png" alt="" width="24" height="24" class="rank-badge-sm ms-1" style="display: none;" />
           </h2>
 
-          <p id="rankTitle" class="fs-5 fw-semibold mb-1" style="color: #f5b014;">Gold Rank</p>
-          <p id="streakCount" class="text-muted-custom mb-4">12 consecutive weeks</p>
+          <p id="rankTitle" class="fs-5 fw-semibold mb-1">Not connected</p>
+          <p id="streakCount" class="text-muted-custom mb-4">Connect your Hevy account to see your weekly streak rank.</p>
 
           <!-- Progress Bar -->
           <div class="text-start mb-1 d-flex justify-content-between small">
-            <span id="currentLabel">Gold</span>
-            <span id="nextLabel" class="text-muted-custom">4 weeks to Platinum</span>
+            <span id="currentLabel"></span>
+            <span id="nextLabel" class="text-muted-custom"></span>
           </div>
           <div class="progress mb-4">
             <div
@@ -65,17 +65,17 @@
               class="progress-bar"
               role="progressbar"
               aria-label="Progress to the next rank"
-              aria-valuenow="50"
+              aria-valuenow="0"
               aria-valuemin="0"
               aria-valuemax="100"
-              style="width: 50%; background-color: #f5b014;"
+              style="width: 0%;"
             ></div>
           </div>
 
           <!-- Demo Slider (preview only, hidden once connected) -->
           <div class="pt-3 border-top border-secondary border-opacity-25 text-start">
             <label for="demoWeeks" class="form-label small text-muted-custom">
-              Preview streak weeks (demo): <strong id="demoWeeksVal" class="text-white">12</strong>
+              Curious about the ranks? Try a demo streak (weeks): <strong id="demoWeeksVal" class="text-white">12</strong>
             </label>
             <input type="range" class="form-range" id="demoWeeks" min="0" max="120" value="12" />
           </div>
