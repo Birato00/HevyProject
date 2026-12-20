@@ -1,23 +1,136 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Privacy Policy for Hevy Ranks, an independent weekly workout streak rank tracker for Hevy." />
   <title>Privacy Policy – Hevy Ranks</title>
+  <link rel="icon" type="image/png" href="IMG/gold.png" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --surface: #f1f5f9;
+      --link: #0b63c5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0e14;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #232b3b;
+        --surface: #141923;
+        --link: #6cb4ff;
+      }
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    h1 { font-size: 1.9rem; margin: 0 0 4px; }
+    h2 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
+    a { color: var(--link); }
+    .muted { color: var(--muted); }
+    .summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px 18px;
+      margin: 20px 0;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    code { background: var(--surface); padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+    footer { margin-top: 2.5rem; font-size: .9rem; }
+  </style>
 </head>
-<body style="font-family: sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6;">
+<body>
+  <p><a href="./">← Back to Hevy Ranks</a></p>
+
   <h1>Privacy Policy – Hevy Ranks</h1>
-  <p><strong>Last updated:</strong> December 20, 2026</p>
+  <p class="muted"><strong>Last updated:</strong> December 20, 2026</p>
 
-  <h2>1. Information We Access</h2>
-  <p>When you connect your Hevy account via OAuth2, Hevy Ranks requests read-only access to your Hevy profile information (username) and workout history dates solely to calculate your weekly workout streak and display your rank badge.</p>
+  <div class="summary">
+    <p><strong>In short:</strong> Hevy Ranks reads your Hevy profile name and the dates of your workouts to work out your weekly streak and show your rank badge. This happens in your browser. Hevy Ranks has no database and does not keep, sell or share your data.</p>
+  </div>
 
-  <h2>2. How Data Is Processed</h2>
-  <p>All streak calculations and badge rendering happen client-side in your browser. OAuth2 token exchange is routed through a lightweight Cloudflare Worker proxy strictly to support CORS without exposing credentials.</p>
+  <p>Hevy Ranks is an independent project run by Samuele (“we”, “us”). It is not affiliated with, endorsed by or sponsored by Hevy.</p>
 
-  <h2>3. Data Storage</h2>
-  <p>Hevy Ranks does <strong>not</strong> use a backend database and does not permanently store, sell, or share your personal data or workout logs with third parties.</p>
+  <h2>1. What we access</h2>
+  <p>When you connect your Hevy account, Hevy asks you to approve read-only access (the <code>read-profile</code> and <code>read-workout</code> permissions). After you approve, the app requests:</p>
+  <ul>
+    <li><strong>Your Hevy profile</strong>, to show your name next to your badge.</li>
+    <li><strong>Your workout list.</strong> Hevy sends the full workout records to your browser (including exercises, sets and weights), but the app only reads the date of each workout to count the consecutive weeks you trained. Everything else is ignored and discarded when the calculation is done.</li>
+  </ul>
 
-  <h2>4. Disconnecting Your Account</h2>
-  <p>You can revoke access at any time from your Hevy account settings or by closing the session in your browser.</p>
+  <h2>2. How your data is processed</h2>
+  <p>The streak calculation and the badge are produced in your browser. Your profile and workouts travel directly from Hevy to your browser and do not pass through any server of ours.</p>
+  <p>The only server component is a small Cloudflare Worker used during sign-in. Hevy requires a secret key to finish the login, and that key cannot safely live in a web page. The Worker receives the one-time authorization code and a temporary verification value from your browser, adds the secret key, asks Hevy for an access token, and passes the token back to your browser. The Worker does not store these values and is configured not to log them.</p>
+
+  <h2>3. What is stored on your device</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Item</th><th>Where</th><th>How long</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Access token from Hevy</td>
+          <td>Session storage of your browser tab</td>
+          <td>Until you close the tab or press “Disconnect”</td>
+        </tr>
+        <tr>
+          <td>Temporary sign-in values (a random check value, a verification value and a timestamp)</td>
+          <td>Local storage of your browser</td>
+          <td>Removed as soon as you return from Hevy. If you abandon the sign-in, they are deleted the next time you open the app after 10 minutes, and they cannot be used after that time.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The temporary sign-in values live in local storage, instead of session storage, so that sign-in still works when the link opens in a different tab after approving in the Hevy app. You can remove everything at any time by pressing “Disconnect” or by clearing the site data in your browser.</p>
+
+  <h2>4. What is stored on our side</h2>
+  <p>Nothing. Hevy Ranks has no database and no user accounts. We do not keep your profile, your workouts, your streak or your token, and we do not sell, rent or share your data with anyone.</p>
+
+  <h2>5. Third parties</h2>
+  <ul>
+    <li><strong>Hevy</strong> provides the sign-in and the data you authorize. Its own privacy policy applies to your Hevy account.</li>
+    <li><strong>GitHub Pages</strong> hosts this website. Like any web host, GitHub may record technical data such as your IP address when you load the page.</li>
+    <li><strong>Cloudflare</strong> runs the sign-in Worker and, as the infrastructure provider, may process technical data such as your IP address when the Worker is called.</li>
+    <li><strong>jsDelivr</strong> serves the Bootstrap stylesheet used to style the page, so it receives your IP address when the page loads.</li>
+  </ul>
+  <p>We do not control those providers’ own logs; please see their privacy policies for details.</p>
+
+  <h2>6. Cookies and analytics</h2>
+  <p>Hevy Ranks does not use cookies, analytics, advertising or tracking tools.</p>
+
+  <h2>7. Disconnecting and revoking access</h2>
+  <p>“Disconnect” removes the token and the sign-in values from your browser. It does not tell Hevy to cancel the permission you granted. To revoke the permission on Hevy’s side, remove the app’s access from your Hevy account settings, where Hevy offers this.</p>
+
+  <h2>8. Your rights</h2>
+  <p>Because we do not keep your personal data, there is usually nothing for us to access, correct or delete. If you are in the European Economic Area, you still have the rights set out in the GDPR, including access, rectification, erasure and objection, and the right to complain to your data protection authority (in Italy, the Garante per la protezione dei dati personali). You can contact us at any time using the address below.</p>
+
+  <h2>9. Children</h2>
+  <p>Hevy Ranks is not directed at children under 16, and we do not knowingly collect data from them.</p>
+
+  <h2>10. Changes to this policy</h2>
+  <p>If the app changes in a way that affects your data, we will update this page and the “Last updated” date above.</p>
+
+  <h2>11. Contact</h2>
+  <p>Questions or requests about your data: <a href="mailto:samuele.samuele08@gmail.com">samuele.samuele08@gmail.com</a></p>
+
+  <footer class="muted">
+    <p>Hevy Ranks is an independent project and is not affiliated with or endorsed by Hevy.</p>
+  </footer>
 </body>
 </html>

@@ -9,22 +9,50 @@ document.addEventListener("DOMContentLoaded", () => {
   const nextLabel = document.getElementById("nextLabel");
   const rankProgressBar = document.getElementById("rankProgressBar");
   const connectBtn = document.getElementById("connectBtn");
+  const errorBox = document.getElementById("errorBox");
+  const demoSection = demoSlider.parentElement;
 
-  function updateUI(weeks) {
-    const info = getRankInfo(weeks);
-    const { current, next, progress, weeksToNext } = info;
+  // ---------- Messaggi all'utente ----------
 
-    // Aggiorna valore numerico dello slider
+  function showMessage(msg, type = "danger") {
+    if (!errorBox) {
+      console.error(msg);
+      return;
+    }
+    errorBox.className = `alert alert-${type}`;
+    errorBox.setAttribute("role", "alert");
+    errorBox.textContent = msg;
+  }
+
+  function showError(msg) {
+    showMessage(msg, "danger");
+  }
+
+  // ---------- Interfaccia ----------
+
+  function hideDemo() {
+    demoSection.style.display = "none";
+  }
+
+  function showDemo() {
+    demoSection.style.display = "";
+  }
+
+  function updateUI(rawWeeks) {
+    const weeks = Math.max(0, Math.floor(Number(rawWeeks) || 0));
+    const { current, next, progress, weeksToNext } = getRankInfo(weeks);
+
+    // Valore numerico dello slider
     demoWeeksVal.textContent = weeks;
 
-    // Aggiorna testi principali
-    rankTitle.textContent = `${current.name} Rank`;
+    // Testi principali
+    rankTitle.textContent = current.name === "Unranked" ? "Unranked" : `${current.name} Rank`;
     rankTitle.style.color = current.color;
     streakCount.textContent = weeks === 1
       ? "1 consecutive week"
       : `${weeks} consecutive weeks`;
 
-    // Aggiorna immagini badge (solo se il percorso esiste)
+    // Immagini badge
     if (current.img) {
       rankImg.src = current.img;
       miniRankImg.src = current.img;
@@ -33,12 +61,12 @@ document.addEventListener("DOMContentLoaded", () => {
       // Effetto glow dinamico in base al colore del rank
       rankImg.style.filter = `drop-shadow(0 0 18px ${current.color}66)`;
     } else {
-      // Se Unranked (0 settimane)
+      // Unranked (0 settimane)
       rankImg.style.display = "none";
       miniRankImg.style.display = "none";
     }
 
-    // Aggiorna etichette e barra di progresso
+    // Etichette e barra di progresso
     currentLabel.textContent = current.name;
 
     if (next) {
@@ -51,57 +79,92 @@ document.addEventListener("DOMContentLoaded", () => {
 
     rankProgressBar.style.width = `${progress}%`;
     rankProgressBar.style.backgroundColor = current.color;
+    rankProgressBar.setAttribute("aria-valuemin", "0");
+    rankProgressBar.setAttribute("aria-valuemax", "100");
+    rankProgressBar.setAttribute("aria-valuenow", String(progress));
   }
 
-  // Callback chiamata da auth.js quando profilo e workout reali sono pronti
+  function showLoadingState() {
+    hideDemo();
+    rankImg.style.display = "none";
+    miniRankImg.style.display = "none";
+    rankTitle.textContent = "Loading your rank…";
+    rankTitle.style.color = "";
+    streakCount.textContent = "";
+    currentLabel.textContent = "";
+    nextLabel.textContent = "";
+    rankProgressBar.style.width = "0%";
+    rankProgressBar.setAttribute("aria-valuenow", "0");
+  }
+
+  function setConnectedButton() {
+    connectBtn.textContent = "Disconnect";
+    connectBtn.dataset.mode = "disconnect";
+    connectBtn.disabled = false;
+  }
+
+  // ---------- Callback chiamata da auth.js a dati pronti ----------
+
   window.onHevyDataLoaded = ({ user, streak }) => {
-    const nameEl = document.querySelector("h2, .username, #username");
+    const nameEl = document.getElementById("username") || document.querySelector("h2");
     if (nameEl && user?.name) {
       // Mantiene il badge accanto al nome senza cancellare <img id="miniRankImg">
       nameEl.textContent = `${user.name} `;
-      if (miniRankImg) {
-        nameEl.appendChild(miniRankImg);
-      }
+      nameEl.appendChild(miniRankImg);
     }
 
-    // Nasconde la barra demo una volta connesso
-    const demoSection = demoSlider.closest(".demo-controls, .preview-section") || demoSlider.parentElement;
-    if (demoSection) {
-      demoSection.style.display = "none";
-    }
-
+    hideDemo();
     updateUI(streak);
-    connectBtn.textContent = "Connected";
-    connectBtn.disabled = true;
+    setConnectedButton();
   };
 
-  // Evento quando muovi lo slider
+  // ---------- Eventi ----------
+
   demoSlider.addEventListener("input", (e) => {
-    const weeks = parseInt(e.target.value, 10);
-    updateUI(weeks);
+    updateUI(parseInt(e.target.value, 10));
   });
 
-  // Avvia il login OAuth verso Hevy
   connectBtn.addEventListener("click", () => {
-    startHevyLogin();
+    if (connectBtn.dataset.mode === "disconnect") {
+      logoutHevy();
+      window.location.reload();
+      return;
+    }
+
+    connectBtn.disabled = true;
+    startHevyLogin().catch((err) => {
+      showError(err.message);
+      connectBtn.disabled = false;
+    });
   });
 
-  // Controlla se l'utente è appena tornato dal redirect OAuth di Hevy
-  const { code, state, error } = getOAuthCallbackParams();
-  if (error) {
-    console.error("OAuth error:", error);
-  } else if (code) {
-    const savedState = sessionStorage.getItem("hevy_oauth_state");
-    if (state !== savedState) {
-      console.error("Invalid OAuth state");
-    } else {
-      console.log("Authorization code received:", code);
-      exchangeCodeForToken(code);
-      // Pulisce l'URL togliendo ?code=...&state=...
-      history.replaceState({}, "", window.location.pathname);
+  // ---------- Avvio ----------
+
+  const returningFromHevy = /[?&](code|error)=/.test(window.location.search);
+  const hasSession = Boolean(getStoredToken());
+
+  if (returningFromHevy || hasSession) {
+    // Niente demo mentre arrivano i dati veri
+    showLoadingState();
+  } else {
+    updateUI(parseInt(demoSlider.value, 10));
+
+    if (isInAppBrowser()) {
+      showMessage("For the smoothest sign-in, open this page in Safari or Chrome.", "warning");
     }
   }
 
-  // Inizializza la pagina con il valore iniziale dello slider (12)
-  updateUI(parseInt(demoSlider.value, 10));
+  (async () => {
+    try {
+      const token = (await completeLoginIfReturning()) || getStoredToken();
+      if (token) {
+        await fetchHevyData(token);
+      }
+    } catch (err) {
+      showError(err.message);
+      // Se il login o il caricamento falliscono, torna allo stato iniziale
+      showDemo();
+      updateUI(parseInt(demoSlider.value, 10));
+    }
+  })();
 });
